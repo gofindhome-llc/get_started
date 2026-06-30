@@ -18,7 +18,7 @@ export function PageHero({
   return (
     <section
       id="top"
-      className="relative flex min-h-[78vh] items-center overflow-hidden px-5 pb-20 pt-28 md:px-10 md:pt-32"
+      className="relative flex min-h-[78vh] items-center overflow-hidden px-5 pb-20 pt-36 md:px-10 md:pt-32"
       style={{
         background: 'linear-gradient(135deg, #0d1f3c 0%, #1a4080 55%, #0d2a5e 100%)',
       }}
