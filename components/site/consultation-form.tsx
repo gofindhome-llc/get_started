@@ -1,0 +1,151 @@
+'use client'
+
+import { useState, type FormEvent } from 'react'
+import { CheckCircle2 } from 'lucide-react'
+import { submitToFormspree } from '@/lib/submit-form'
+
+const inputClass =
+  'w-full rounded-md border-[1.5px] border-[#d0d7e3] bg-[#fafbfc] px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-blue focus:bg-white'
+const labelClass = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy'
+
+type ConsultationFormProps = {
+  title: string
+  subtitle: string
+  services: string[]
+  showLocations?: boolean
+}
+
+export function ConsultationForm({
+  title,
+  subtitle,
+  services,
+  showLocations = false,
+}: ConsultationFormProps) {
+  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setSubmitting(true)
+    setError(null)
+    try {
+      await submitToFormspree(e.currentTarget, `New Consultation Request — ${title}`)
+      setSubmitted(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="rounded-[10px] bg-white p-9 shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
+      <h3 className="mb-1.5 text-xl font-bold text-navy">{title}</h3>
+      <p className="mb-7 text-sm text-muted-ink">{subtitle}</p>
+
+      {submitted ? (
+        <div className="flex flex-col items-center gap-3 rounded-md border-[1.5px] border-[#a5d6a7] bg-[#e8f5e9] px-5 py-8 text-center">
+          <CheckCircle2 className="h-10 w-10 text-success" aria-hidden="true" />
+          <p className="text-base font-semibold text-success">
+            Thank you! Your request has been received. We&apos;ll reach out within one business day.
+          </p>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+          <div>
+            <label className={labelClass} htmlFor="c_name">
+              Name *
+            </label>
+            <input id="c_name" name="name" required className={inputClass} />
+          </div>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div>
+              <label className={labelClass} htmlFor="c_email">
+                Email *
+              </label>
+              <input id="c_email" type="email" name="email" required className={inputClass} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="c_phone">
+                Phone *
+              </label>
+              <input id="c_phone" type="tel" name="phone" required className={inputClass} />
+            </div>
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="c_service">
+              What service are you interested in? *
+            </label>
+            <select id="c_service" name="service" required className={inputClass}>
+              <option value="">Select…</option>
+              {services.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </div>
+          {showLocations ? (
+            <div>
+              <label className={labelClass} htmlFor="c_location">
+                Location *
+              </label>
+              <select id="c_location" name="location" required className={inputClass}>
+                <option value="">Select…</option>
+                <option>California</option>
+                <option>Louisiana</option>
+              </select>
+            </div>
+          ) : null}
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div>
+              <label className={labelClass} htmlFor="c_timeframe">
+                Timeframe to Buy or Sell *
+              </label>
+              <input id="c_timeframe" type="date" name="timeframe" required className={inputClass} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="c_budget">
+                What is your budget? *
+              </label>
+              <select id="c_budget" name="budget" required className={inputClass}>
+                <option value="">Select…</option>
+                <option>Under $250k</option>
+                <option>$250k – $500k</option>
+                <option>$500k – $1M</option>
+                <option>$1M – $2.5M</option>
+                <option>$2.5M+</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="c_message">
+              Message *
+            </label>
+            <textarea
+              id="c_message"
+              name="message"
+              required
+              placeholder="Tell us a little about what you're looking for…"
+              className={`${inputClass} h-20 resize-y`}
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="mt-1.5 w-full rounded-md bg-navy py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-blue disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {submitting ? 'Sending…' : 'Send →'}
+          </button>
+          {error ? (
+            <p className="text-center text-xs font-medium text-red-600" role="alert">
+              {error}
+            </p>
+          ) : null}
+          <p className="mt-3 text-center text-xs leading-relaxed text-muted-ink">
+            Your information is never sold or shared.
+          </p>
+        </form>
+      )}
+    </div>
+  )
+}
