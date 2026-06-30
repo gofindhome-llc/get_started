@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { CheckCircle2 } from 'lucide-react'
+import { submitToFormspree } from '@/lib/submit-form'
 
 const inputClass =
   'w-full rounded-md border-[1.5px] border-[#d0d7e3] bg-[#fafbfc] px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-blue focus:bg-white'
@@ -9,10 +10,21 @@ const labelClass = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy'
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setError(null)
+    try {
+      await submitToFormspree(e.currentTarget, 'New Benefits Review Request — GoFindWealth')
+      setSubmitted(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -126,10 +138,16 @@ export function ContactForm() {
           </div>
           <button
             type="submit"
-            className="mt-1.5 w-full rounded-md bg-navy py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-blue"
+            disabled={submitting}
+            className="mt-1.5 w-full rounded-md bg-navy py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-blue disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Send My Request to Ian →
+            {submitting ? 'Sending…' : 'Send My Request to Ian →'}
           </button>
+          {error ? (
+            <p className="text-center text-xs font-medium text-red-600" role="alert">
+              {error}
+            </p>
+          ) : null}
           <p className="mt-3 text-center text-xs leading-relaxed text-muted-ink">
             Your information is never sold or shared. Licensed Agent: Ian Cockburn · License
             #1249365 · Louisiana
