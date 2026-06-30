@@ -31,7 +31,7 @@ export function ContactForm() {
     <div className="rounded-[10px] bg-white p-9 shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
       <h3 className="mb-1.5 text-xl font-bold text-navy">Request a Free Benefits Review</h3>
       <p className="mb-7 text-sm text-muted-ink">
-        Serving Orleans, Jefferson, St. Tammany, St. Bernard &amp; surrounding parishes.
+        Serving the Gulf South States and California.
       </p>
 
       {submitted ? (
