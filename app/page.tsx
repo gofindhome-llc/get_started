@@ -7,6 +7,7 @@ import { WhySection } from '@/components/site/why-section'
 import { EmployerSection } from '@/components/site/employer-section'
 import { OfficeSection } from '@/components/site/office-section'
 import { ContactSection } from '@/components/site/contact-section'
+import { PageLinks } from '@/components/site/page-links'
 import { Footer } from '@/components/site/footer'
 
 export default function Page() {
@@ -21,6 +22,7 @@ export default function Page() {
       <EmployerSection />
       <OfficeSection />
       <ContactSection />
+      <PageLinks />
       <Footer />
     </main>
   )

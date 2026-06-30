@@ -15,6 +15,7 @@ import { Navbar } from '@/components/site/navbar'
 import { PageHero } from '@/components/site/page-hero'
 import { FeatureGrid, type FeatureItem } from '@/components/site/feature-grid'
 import { ConsultationSection } from '@/components/site/consultation-section'
+import { PageLinks } from '@/components/site/page-links'
 import { PageFooter } from '@/components/site/page-footer'
 
 export const metadata: Metadata = {
@@ -131,6 +132,7 @@ export default function RealEstatePage() {
         steps={steps}
         disclaimer="Real estate services provided through Real Brokerage Technologies (CA DRE# 02113994) and John Anthony Realty LLC (Louisiana). All information deemed reliable but not guaranteed. Equal Housing Opportunity."
       />
+      <PageLinks />
       <PageFooter
         tagline="Top-producing real estate representation across California and Louisiana — covering residential sales, investment property, development consulting, and portfolio strategy."
         blocks={[

@@ -43,12 +43,12 @@ export function Navbar() {
       </div>
 
       {/* Mobile links row: always visible, no JavaScript required */}
-      <div className="flex items-stretch gap-1 border-t border-white/10 bg-navy-deep px-2 py-1.5 md:hidden">
+      <div className="flex items-center gap-2 overflow-x-auto border-t border-white/10 bg-navy-deep px-3 py-2.5 md:hidden">
         {links.map((l) => (
           <Link
             key={l.href}
             href={l.href}
-            className="flex-1 rounded px-1 py-2 text-center text-[13px] font-semibold leading-tight text-white/85 transition-colors hover:text-gold active:bg-white/10"
+            className="flex-1 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:border-gold hover:text-gold active:bg-gold active:text-white"
           >
             {l.label}
           </Link>

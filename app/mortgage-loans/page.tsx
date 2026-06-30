@@ -14,6 +14,7 @@ import { Navbar } from '@/components/site/navbar'
 import { PageHero } from '@/components/site/page-hero'
 import { FeatureGrid, type FeatureItem } from '@/components/site/feature-grid'
 import { ConsultationSection } from '@/components/site/consultation-section'
+import { PageLinks } from '@/components/site/page-links'
 import { PageFooter } from '@/components/site/page-footer'
 
 export const metadata: Metadata = {
@@ -120,6 +121,7 @@ export default function MortgageLoansPage() {
         steps={steps}
         disclaimer="Mortgage loans arranged through Loan Direct, NMLS #2647535. Loan programs, rates, and terms are subject to change and borrower qualification. This is not a commitment to lend. Equal Housing Opportunity."
       />
+      <PageLinks />
       <PageFooter
         tagline="Residential and commercial mortgage financing for real estate investors and high net worth individuals — including the Non-QM, DSCR, and HELOC programs most banks won't offer."
         blocks={[
