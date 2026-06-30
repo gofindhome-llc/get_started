@@ -1,3 +1,11 @@
+import Link from 'next/link'
+
+const pageLinks = [
+  { href: '/', label: 'Insurance' },
+  { href: '/mortgage-loans', label: 'Mortgage Loans' },
+  { href: '/real-estate', label: 'Real Estate' },
+]
+
 type FooterLine = string | { label: string; href: string }
 
 export type FooterBlock = {
@@ -54,6 +62,18 @@ export function PageFooter({ tagline, blocks, legal }: PageFooterProps) {
             </div>
           ))}
         </div>
+
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
+          {pageLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-sm font-semibold text-white/70 transition-colors hover:text-gold"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="pt-6">
           <p className="max-w-[760px] text-xs leading-relaxed text-white/40">{legal}</p>

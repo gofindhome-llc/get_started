@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const plans = [
   'Accident Champion',
   'Cancer Care Protector',
@@ -5,6 +7,12 @@ const plans = [
   'Disability Income',
   'Hospitalization',
   'Universal & Term Life',
+]
+
+const pageLinks = [
+  { href: '/', label: 'Insurance' },
+  { href: '/mortgage-loans', label: 'Mortgage Loans' },
+  { href: '/real-estate', label: 'Real Estate' },
 ]
 
 export function Footer() {
@@ -64,6 +72,18 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
+          {pageLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-sm font-semibold text-white/70 transition-colors hover:text-gold"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="flex flex-wrap items-start justify-between gap-5 pt-6">
           <p className="max-w-[680px] text-xs leading-relaxed text-white/40">

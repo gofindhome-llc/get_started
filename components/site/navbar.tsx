@@ -34,7 +34,7 @@ export function Navbar() {
           <span className="flex h-9 w-9 items-center justify-center rounded bg-gold">
             <Layers className="h-5 w-5 text-white" aria-hidden="true" />
           </span>
-          <span className="text-base font-bold tracking-wide text-white">
+          <span className="hidden text-base font-bold tracking-wide text-white min-[400px]:inline">
             Go<span className="text-gold">Find</span>Wealth
           </span>
         </Link>
@@ -61,14 +61,14 @@ export function Navbar() {
 
       {/* Mobile dropdown menu */}
       {open ? (
-        <div className="absolute inset-x-0 top-16 border-t border-white/10 bg-navy shadow-[0_8px_24px_rgba(0,0,0,0.35)] md:hidden">
+        <div className="fixed inset-x-0 top-16 z-[60] border-t border-white/10 bg-navy shadow-[0_8px_24px_rgba(0,0,0,0.35)] md:hidden">
           <div className="flex flex-col py-2">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="px-5 py-3.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-gold"
+                className="px-5 py-4 text-base font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-gold active:bg-white/10"
               >
                 {l.label}
               </Link>
