@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Lato } from 'next/font/google'
+import { ValueSlot } from '@/components/site/value-slot'
 
 const lato = Lato({
   subsets: ['latin'],
@@ -188,6 +189,21 @@ export default function TechPage() {
           <button type="submit">Send review request</button>
         </form>
 
+        <hr />
+
+        <div className="slot-block">
+          <h2>Life doesn&apos;t have to be a gamble.</h2>
+          <p className="hint">
+            Pull the lever, drop in your headcount, and watch the total Chubb Combined value stack up — at $0 required
+            employer cost. Sound on.
+          </p>
+          <ValueSlot
+            moreSounds
+            triggerLabel="Pull the lever →"
+            triggerClassName="slot-trigger"
+          />
+        </div>
+
         <footer>
           <div className="footgrid">
             <div>
@@ -262,6 +278,9 @@ const techStyles = `
   .tech-page a.btn-secondary { display: inline-block; background: var(--tp-red); color: var(--tp-yellow); border: 3px solid var(--tp-blue); text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 20px; }
   .tech-page a.btn-secondary:hover { filter: brightness(1.06); }
   .tech-page hr { border: 0; border-top: 1px solid var(--tp-rule); margin: 56px 0; }
+  .tech-page .slot-block { margin: 0 0 8px; }
+  .tech-page .slot-trigger { display: inline-block; margin-top: 20px; background: var(--tp-red); color: var(--tp-yellow); border: 3px solid var(--tp-blue); font-family: inherit; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; padding: 14px 26px; cursor: pointer; }
+  .tech-page .slot-trigger:hover { filter: brightness(1.06); }
   .tech-page h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
   .tech-page h2 + .hint { color: var(--tp-muted); font-size: 14px; margin-bottom: 32px; }
   .tech-page .pain { display: grid; grid-template-columns: 72px 1fr; gap: 8px 24px; margin: 0 0 40px; }
