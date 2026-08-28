@@ -44,7 +44,7 @@ export function Hero() {
               Insurance for Startups
             </a>
             <ValueSlot
-              triggerLabel="See What It's Worth"
+              triggerLabel="Got Life Insurance?"
               triggerClassName="inline-block cursor-pointer rounded-md border-2 border-gold bg-gold/10 px-7 py-3.5 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-navy"
             />
           </div>
