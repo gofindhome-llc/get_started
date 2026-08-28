@@ -43,13 +43,13 @@ export function Navbar() {
         </a>
       </div>
 
-      {/* Mobile links row: always visible, no JavaScript required */}
-      <div className="flex items-center gap-2 overflow-x-auto border-t border-white/10 bg-navy-deep px-3 py-2.5 md:hidden">
+      {/* Mobile links: 2-column grid so every link is visible without scrolling */}
+      <div className="grid grid-cols-2 gap-2 border-t border-white/10 bg-navy-deep px-3 py-2.5 md:hidden">
         {links.map((l) => (
           <Link
             key={l.href}
             href={l.href}
-            className="flex-1 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:border-gold hover:text-gold active:bg-gold active:text-white"
+            className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:border-gold hover:text-gold active:bg-gold active:text-white"
           >
             {l.label}
           </Link>
