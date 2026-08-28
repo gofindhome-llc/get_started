@@ -99,6 +99,7 @@ export default function TechPage() {
           <a className="btn-secondary" href="/tech/guide">
             Read the protection guide →
           </a>
+          <ValueSlot triggerClassName="btn-slot-mini" triggerLabel="Pull the lever →" />
         </p>
 
         <p className="worth-line">How much is it worth to your team?</p>
@@ -291,6 +292,8 @@ const techStyles = `
   .tech-page .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
   .tech-page a.btn-secondary { display: inline-block; background: var(--tp-red); color: var(--tp-yellow); border: 3px solid var(--tp-blue); text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 20px; }
   .tech-page a.btn-secondary:hover { filter: brightness(1.06); }
+  .tech-page .btn-slot-mini { display: inline-block; background: var(--tp-navy); color: var(--tp-yellow); border: 0; font-family: inherit; font-weight: 800; font-size: 14px; letter-spacing: 0.02em; padding: 14px 22px; cursor: pointer; }
+  .tech-page .btn-slot-mini:hover { filter: brightness(1.12); }
   .tech-page hr { border: 0; border-top: 1px solid var(--tp-rule); margin: 56px 0; }
   .tech-page .worth-line { margin: 32px 0 12px; font-weight: 700; font-size: 17px; color: var(--tp-char); }
   .tech-page .slot-cta { margin-bottom: 8px; }
