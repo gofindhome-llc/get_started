@@ -5,6 +5,7 @@ const links = [
   { href: '/', label: 'Insurance' },
   { href: '/mortgage-loans', label: 'Mortgage Loans' },
   { href: '/real-estate', label: 'Real Estate' },
+  { href: '/tech', label: 'Insurance for Startups' },
 ]
 
 export function Navbar() {
