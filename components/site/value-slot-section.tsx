@@ -11,8 +11,8 @@ export function ValueSlotSection() {
           See what Chubb Combined is worth to your team.
         </h2>
         <p className="mb-8 max-w-[560px] text-pretty text-base leading-[1.75] text-white/75">
-          Pull the lever, enter your headcount, and watch the total supplemental value stack up —
-          all at $0 required employer cost. Life doesn&apos;t have to be a gamble.
+          Pull the lever, enter how many employees, and watch the total free life insurance value
+          stack up, free to you! Life doesn&apos;t have to be a gamble.
         </p>
         <ValueSlot
           triggerLabel="Pull the lever"
