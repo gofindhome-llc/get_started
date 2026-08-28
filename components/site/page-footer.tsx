@@ -76,6 +76,10 @@ export function PageFooter({ tagline, blocks, legal }: PageFooterProps) {
         </nav>
 
         <div className="pt-6">
+          <p className="mb-3 text-xs leading-relaxed text-white/55">
+            Licensed insurance agent. California Department of Insurance License #4530199 · State of
+            Louisiana #1249365 · NPN #22093606.
+          </p>
           <p className="max-w-[760px] text-xs leading-relaxed text-white/40">{legal}</p>
         </div>
       </div>

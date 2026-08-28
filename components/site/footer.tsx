@@ -85,7 +85,12 @@ export function Footer() {
           ))}
         </nav>
 
-        <div className="flex flex-wrap items-start justify-between gap-5 pt-6">
+        <p className="pt-6 text-xs leading-relaxed text-white/55">
+          Licensed insurance agent. California Department of Insurance License #4530199 · State of
+          Louisiana #1249365 · NPN #22093606.
+        </p>
+
+        <div className="flex flex-wrap items-start justify-between gap-5 pt-4">
           <p className="max-w-[680px] text-xs leading-relaxed text-white/40">
             © 2026 GoFindWealth · Ian Cockburn · Louisiana State License #1249365 · 3500 North
             Causeway Boulevard, Suite 1200, Metairie, LA 70002 · (504) 615-2333
