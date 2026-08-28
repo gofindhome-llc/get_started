@@ -58,7 +58,7 @@ export default function TechPage() {
           <a className="brand" href="/tech">
             <img
               className="brand-logo"
-              src="/chubb-benefits-logo.jpeg"
+              src="/chubb-benefits-logo.webp"
               alt="Chubb Benefits"
             />
           </a>
@@ -70,7 +70,7 @@ export default function TechPage() {
           </nav>
         </header>
 
-        <p className="eyebrow">Silicon Valley · Scaling teams</p>
+        <p className="eyebrow">Insurance for Startups · Scaling teams</p>
         <h1>
           Close the
           <br />
@@ -193,8 +193,8 @@ export default function TechPage() {
             <div>
               <p className="id">Ian Cockburn · Chubb Combined supplemental specialist</p>
               <p>
-                Licensed insurance agent. California Department of Insurance License number 4530199 · State of Louisiana
-                #1249365 · NPN 22093606.
+                Licensed insurance agent. California Department of Insurance License #4530199 · State of Louisiana
+                #1249365 · NPN #22093606.
               </p>
               <p>
                 (504) 615-2333 · ian70119@yahoo.com ·{' '}
@@ -227,6 +227,9 @@ const techStyles = `
     --tp-char: #212529;
     --tp-teal: #00857C;
     --tp-blue: #1A73E8;
+    --tp-navy: #0d1f3c;
+    --tp-red: #C62828;
+    --tp-yellow: #FFD54A;
     --tp-muted: #5C6770;
     --tp-rule: #E6E8EA;
     background: var(--tp-white);
@@ -256,8 +259,8 @@ const techStyles = `
   .tech-page a.btn { display: inline-block; background: var(--tp-blue); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 22px; }
   .tech-page a.btn:hover { filter: brightness(1.05); }
   .tech-page .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-  .tech-page a.btn-secondary { display: inline-block; color: var(--tp-teal); text-decoration: none; font-weight: 700; font-size: 14px; }
-  .tech-page a.btn-secondary:hover { text-decoration: underline; }
+  .tech-page a.btn-secondary { display: inline-block; background: var(--tp-red); color: var(--tp-yellow); border: 3px solid var(--tp-blue); text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 20px; }
+  .tech-page a.btn-secondary:hover { filter: brightness(1.06); }
   .tech-page hr { border: 0; border-top: 1px solid var(--tp-rule); margin: 56px 0; }
   .tech-page h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
   .tech-page h2 + .hint { color: var(--tp-muted); font-size: 14px; margin-bottom: 32px; }
@@ -266,7 +269,8 @@ const techStyles = `
   .tech-page .pain h3 { font-size: 20px; font-weight: 700; }
   .tech-page .pain .meta { color: var(--tp-muted); font-size: 13px; margin: 2px 0 10px; }
   .tech-page .pain p { color: var(--tp-char); font-size: 15.5px; max-width: 620px; }
-  .tech-page .pain .need { margin-top: 10px; color: var(--tp-muted); font-size: 14.5px; }
+  .tech-page .pain .need { margin-top: 14px; background: var(--tp-navy); color: #fff; font-size: 15.5px; line-height: 1.55; padding: 14px 18px; border-radius: 6px; }
+  .tech-page .pain .need strong { color: var(--tp-yellow); text-transform: uppercase; letter-spacing: 0.04em; font-size: 13px; }
   .tech-page .stack { list-style: none; }
   .tech-page .stack li { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--tp-rule); font-size: 15px; }
   .tech-page .stack strong { font-weight: 700; }
