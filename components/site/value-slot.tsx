@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 type ValueSlotProps = {
   /** Adds extra reel ticks, reel-stop thunks, coin shimmer and a longer jackpot fanfare. */
   moreSounds?: boolean
-  triggerLabel?: string
+  triggerLabel?: ReactNode
   triggerClassName?: string
 }
 

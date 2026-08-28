@@ -101,6 +101,20 @@ export default function TechPage() {
           </a>
         </p>
 
+        <p className="worth-line">How much is it worth to your team?</p>
+        <div className="slot-cta">
+          <ValueSlot
+            moreSounds
+            triggerClassName="btn-slot"
+            triggerLabel={
+              <>
+                Click here to see what Chubb&rsquo;s FREE $12,000 life insurance is worth to you
+                <small>$12,000 policy value × every employee · $0 cost to you</small>
+              </>
+            }
+          />
+        </div>
+
         <hr />
 
         <h2>Three companies. Three different pains.</h2>
@@ -278,6 +292,17 @@ const techStyles = `
   .tech-page a.btn-secondary { display: inline-block; background: var(--tp-red); color: var(--tp-yellow); border: 3px solid var(--tp-blue); text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 20px; }
   .tech-page a.btn-secondary:hover { filter: brightness(1.06); }
   .tech-page hr { border: 0; border-top: 1px solid var(--tp-rule); margin: 56px 0; }
+  .tech-page .worth-line { margin: 32px 0 12px; font-weight: 700; font-size: 17px; color: var(--tp-char); }
+  .tech-page .slot-cta { margin-bottom: 8px; }
+  .tech-page .slot-cta .gfwvs { display: block; }
+  .tech-page .btn-slot {
+    display: block; width: 100%; max-width: 520px;
+    background: var(--tp-blue); color: #fff; border: 0;
+    font-family: inherit; font-weight: 700; font-size: 17px; line-height: 1.3;
+    padding: 16px 22px; text-align: left; cursor: pointer;
+  }
+  .tech-page .btn-slot small { display: block; margin-top: 6px; font-weight: 400; font-size: 13px; opacity: 0.9; }
+  .tech-page .btn-slot:hover { filter: brightness(1.05); }
   .tech-page .slot-block { margin: 0 0 8px; }
   .tech-page .slot-trigger { display: inline-block; margin-top: 20px; background: var(--tp-red); color: var(--tp-yellow); border: 3px solid var(--tp-blue); font-family: inherit; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; padding: 14px 26px; cursor: pointer; }
   .tech-page .slot-trigger:hover { filter: brightness(1.06); }
