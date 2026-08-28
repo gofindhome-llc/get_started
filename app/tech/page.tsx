@@ -55,11 +55,19 @@ export default function TechPage() {
       <div className="bar" />
       <div className="wrap">
         <header className="top">
-          <img
-            className="brand-logo"
-            src="/chubb-benefits-combined.jpeg"
-            alt="Chubb Benefits Combined"
-          />
+          <a className="brand" href="/tech">
+            <img
+              className="brand-logo"
+              src="/chubb-benefits-logo.jpeg"
+              alt="Chubb Benefits"
+            />
+          </a>
+          <nav className="topnav" aria-label="Primary">
+            <a href="/">Insurance</a>
+            <a href="/mortgage-loans">Mortgage Loans</a>
+            <a href="/real-estate">Real Estate</a>
+            <a href="/tech" aria-current="page">Tech</a>
+          </nav>
         </header>
 
         <p className="eyebrow">Silicon Valley · Scaling teams</p>
@@ -184,14 +192,17 @@ export default function TechPage() {
           <div className="footgrid">
             <div>
               <p className="id">Ian Cockburn · Chubb Combined supplemental specialist</p>
-              <p>CA License 9905051521 · NPN 22093606 · LA License 1249365</p>
+              <p>
+                Licensed insurance agent. California Department of Insurance License number 4530199 · State of Louisiana
+                #1249365 · NPN 22093606.
+              </p>
               <p>
                 (504) 615-2333 · ian70119@yahoo.com ·{' '}
                 <a href="https://www.linkedin.com/in/gofindhome">linkedin.com/in/gofindhome</a>
               </p>
-              <p>
-                <a href="/">Home</a> · <a href="/insurance">Insurance</a> ·{' '}
-                <a href="/mortgage-loans">Mortgage</a> · <a href="/real-estate">Real Estate</a>
+              <p className="footlinks">
+                <a href="/">Home</a> · <a href="/mortgage-loans">Mortgage</a> ·{' '}
+                <a href="/real-estate">Real Estate</a> · <a href="/tech">Tech</a>
               </p>
             </div>
             <a className="liqr" href="https://www.linkedin.com/in/gofindhome" aria-label="Ian Cockburn on LinkedIn">
@@ -227,8 +238,13 @@ const techStyles = `
   .tech-page * { box-sizing: border-box; margin: 0; padding: 0; }
   .tech-page .bar { height: 10px; background: var(--tp-teal); }
   .tech-page .wrap { max-width: 920px; margin: 0 auto; padding: 36px 28px 80px; }
-  .tech-page header.top { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 56px; }
-  .tech-page .brand-logo { height: 34px; width: auto; display: block; }
+  .tech-page header.top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 48px; border-bottom: 1px solid var(--tp-rule); }
+  .tech-page .brand { display: inline-flex; flex-shrink: 0; }
+  .tech-page .brand-logo { height: 26px; width: auto; display: block; }
+  .tech-page .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+  .tech-page .topnav a { color: var(--tp-muted); text-decoration: none; font-size: 14px; font-weight: 700; transition: color 0.15s ease; }
+  .tech-page .topnav a:hover { color: var(--tp-char); }
+  .tech-page .topnav a[aria-current="page"] { color: var(--tp-teal); }
   .tech-page .eyebrow { color: var(--tp-muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
   .tech-page h1 { font-weight: 900; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 14px; }
   .tech-page .sub { font-weight: 300; font-size: clamp(20px, 3vw, 26px); line-height: 1.25; margin-bottom: 36px; }
@@ -274,9 +290,11 @@ const techStyles = `
   .tech-page .liqr { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--tp-char); font-size: 11px; font-weight: 700; }
   .tech-page .liqr img { width: 92px; height: 92px; border: 1px solid var(--tp-rule); }
   .tech-page footer .id { color: var(--tp-char); font-size: 13px; margin-bottom: 10px; }
+  .tech-page footer .footlinks { margin-top: 10px; font-weight: 700; }
   @media (max-width: 640px) {
     .tech-page .pain { grid-template-columns: 1fr; }
     .tech-page .stack li { grid-template-columns: 1fr; gap: 2px; }
-    .tech-page header.top { flex-direction: column; gap: 6px; }
+    .tech-page header.top { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .tech-page .topnav { gap: 18px; }
   }
 `
