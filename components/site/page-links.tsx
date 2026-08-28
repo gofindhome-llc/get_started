@@ -32,15 +32,6 @@ export function PageLinks() {
         <h2 className="mb-8 text-center font-serif text-2xl font-bold text-navy md:text-3xl">
           How Can We Help You Build Wealth?
         </h2>
-        <p className="mb-8 text-center">
-          <Link
-            href="/tech"
-            className="inline-flex items-center gap-1.5 text-base font-bold text-[#00857C] underline decoration-2 underline-offset-4 transition-colors hover:text-[#006b64]"
-          >
-            Insurance for Startups
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </p>
         <div className="grid gap-4 sm:grid-cols-3">
           {pages.map(({ href, label, description, Icon }) => (
             <Link

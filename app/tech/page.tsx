@@ -55,10 +55,11 @@ export default function TechPage() {
       <div className="bar" />
       <div className="wrap">
         <header className="top">
-          <div className="marks">
-            <strong>GOFINDWEALTH</strong>
-            <span>CHUBB COMBINED</span>
-          </div>
+          <img
+            className="brand-logo"
+            src="/chubb-benefits-combined.jpeg"
+            alt="Chubb Benefits Combined"
+          />
         </header>
 
         <p className="eyebrow">Silicon Valley · Scaling teams</p>
@@ -82,9 +83,12 @@ export default function TechPage() {
           <span>Voluntary payroll deduction. Portable if they leave. No required contribution to the P&amp;L.</span>
         </div>
 
-        <p>
+        <p className="cta-row">
           <a className="btn" href="#review">
             Book a 15-minute review
+          </a>
+          <a className="btn-secondary" href="/tech/guide">
+            Read the protection guide →
           </a>
         </p>
 
@@ -196,9 +200,9 @@ export default function TechPage() {
             </a>
           </div>
           <p>
-            Educational only. Not an offer of coverage. Underwritten by Combined Insurance Company of America, a Chubb
-            company. The Chubb name is a trademark of Chubb Limited. Products and availability vary by state. Confirm
-            appointment before any quote. Voluntary benefits are typically employee-paid.
+            Not an offer of coverage. Underwritten by Combined Insurance Company of America, a Chubb company. The Chubb
+            name is a trademark of Chubb Limited. Products and availability vary by state. Confirm appointment before any
+            quote. Voluntary benefits are typically employee-paid.
           </p>
         </footer>
       </div>
@@ -223,10 +227,8 @@ const techStyles = `
   .tech-page * { box-sizing: border-box; margin: 0; padding: 0; }
   .tech-page .bar { height: 10px; background: var(--tp-teal); }
   .tech-page .wrap { max-width: 920px; margin: 0 auto; padding: 36px 28px 80px; }
-  .tech-page header.top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 56px; }
-  .tech-page .marks { font-size: 12px; letter-spacing: 0.08em; }
-  .tech-page .marks strong { font-weight: 700; }
-  .tech-page .marks span { color: var(--tp-muted); font-weight: 400; margin-left: 28px; }
+  .tech-page header.top { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 56px; }
+  .tech-page .brand-logo { height: 34px; width: auto; display: block; }
   .tech-page .eyebrow { color: var(--tp-muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
   .tech-page h1 { font-weight: 900; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 14px; }
   .tech-page .sub { font-weight: 300; font-size: clamp(20px, 3vw, 26px); line-height: 1.25; margin-bottom: 36px; }
@@ -237,6 +239,9 @@ const techStyles = `
   .tech-page .callout span { color: var(--tp-muted); font-size: 15px; }
   .tech-page a.btn { display: inline-block; background: var(--tp-blue); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 22px; }
   .tech-page a.btn:hover { filter: brightness(1.05); }
+  .tech-page .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .tech-page a.btn-secondary { display: inline-block; color: var(--tp-teal); text-decoration: none; font-weight: 700; font-size: 14px; }
+  .tech-page a.btn-secondary:hover { text-decoration: underline; }
   .tech-page hr { border: 0; border-top: 1px solid var(--tp-rule); margin: 56px 0; }
   .tech-page h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
   .tech-page h2 + .hint { color: var(--tp-muted); font-size: 14px; margin-bottom: 32px; }
