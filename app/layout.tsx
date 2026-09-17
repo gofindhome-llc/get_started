@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   description:
     'Chubb supplemental benefits for South Louisiana small businesses. Accident, hospitalization, cancer, critical illness, disability & life coverage that pays cash directly to your employees — at little or no cost to you.',
   generator: 'v0.app',
+  verification: {
+    other: {
+      'site-verification': 'B3TFT5sxkGiuJDSdZCyqqP',
+    },
+  },
 }
 
 export const viewport: Viewport = {
