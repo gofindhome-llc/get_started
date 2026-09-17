@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   generator: 'v0.app',
   verification: {
     other: {
-      'site-verification': 'B3TFT5sxkGiuJDSdZCyqqP',
+      'openai-site-verification': 'B3TFT5sxkGiuJDSdZCyqqP',
     },
   },
 }
